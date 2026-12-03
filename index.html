@@ -767,21 +767,7 @@ body::before{
     linear-gradient(180deg,rgba(3,9,16,.20),rgba(3,9,16,.10) 48%,rgba(3,9,16,.42)),
     radial-gradient(circle at 50% 18%,rgba(120,215,255,.12),transparent 35%);
 }
-#splash::after{
-  content:"";
-  position:absolute;
-  inset:-120px 0 0;
-  z-index:5;
-  pointer-events:none;
-  opacity:.72;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,transparent 2px),
-    radial-gradient(circle,rgba(120,215,255,.86) 0 1.1px,transparent 1.7px),
-    radial-gradient(circle,rgba(255,255,255,.66) 0 1.8px,transparent 2.4px);
-  background-size:48px 48px,73px 73px,105px 105px;
-  background-position:0 0,17px 22px,41px 9px;
-  animation:holidaySnow 8s linear infinite;
-}
+
 .splash-image{
   transform:scale(1.03);
   animation:holidaySplashZoom 5.2s ease-out both;
@@ -836,10 +822,7 @@ body::before{
   from{opacity:.52;filter:brightness(.78)}
   to{opacity:1;filter:brightness(1.35)}
 }
-@keyframes holidaySnow{
-  from{transform:translateY(-80px)}
-  to{transform:translateY(160px)}
-}
+
 @keyframes holidaySplashZoom{
   from{transform:scale(1.10)}
   to{transform:scale(1.03)}
@@ -1109,19 +1092,7 @@ body::after{
     radial-gradient(circle at 10% 58%,rgba(32,166,109,.07),transparent 26%),
     radial-gradient(circle at 92% 62%,rgba(239,63,77,.07),transparent 24%)!important;
 }
-#splash::after{
-  inset:-180px -20px 0!important;
-  z-index:6!important;
-  opacity:.92!important;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.98) 0 1.7px,transparent 2.3px),
-    radial-gradient(circle,rgba(120,220,255,.94) 0 1.25px,transparent 1.9px),
-    radial-gradient(circle,rgba(255,255,255,.78) 0 2.2px,transparent 2.9px),
-    radial-gradient(circle,rgba(255,216,109,.55) 0 1.1px,transparent 1.7px)!important;
-  background-size:38px 38px,61px 61px,96px 96px,143px 143px!important;
-  background-position:0 0,17px 22px,41px 9px,72px 31px!important;
-  animation:holidaySplashSnowStrong 5.2s linear infinite!important;
-}
+
 .splash-image{
   transform-origin:50% 44%;
   filter:saturate(1.08) contrast(1.06) brightness(.98);
@@ -1195,10 +1166,7 @@ body::after{
   from{opacity:.34;transform:scale(1)}
   to{opacity:.58;transform:scale(1.02)}
 }
-@keyframes holidaySplashSnowStrong{
-  from{transform:translate3d(0,-90px,0)}
-  to{transform:translate3d(12px,250px,0)}
-}
+
 @keyframes holidaySplashCinema{
   0%{transform:scale(1.14) translateY(10px);filter:saturate(.88) contrast(1.03) brightness(.78)}
   45%{filter:saturate(1.05) contrast(1.06) brightness(.98)}
@@ -1228,6 +1196,24 @@ body::after{
 </style>
 
 <style id="holiday-polished">
+/* Интерактивный снег на заставке: отдельные кристаллы вместо узора из точек */
+#splash{touch-action:none}
+#splash::after{
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(190,230,255,.19),transparent 30%),
+    radial-gradient(ellipse at 100% 0%,rgba(190,230,255,.16),transparent 29%),
+    radial-gradient(ellipse at 0% 100%,rgba(190,230,255,.15),transparent 32%),
+    radial-gradient(ellipse at 100% 100%,rgba(190,230,255,.15),transparent 32%);
+  box-shadow:inset 0 0 36px rgba(173,220,250,.10);
+}
+#holiday-splash-snow{
+  position:absolute;inset:0;width:100%;height:100%;z-index:6;
+  display:block;pointer-events:none;
+}
+[data-accessibility="on"] #holiday-splash-snow,
+[data-accessibility="on"] #splash::after{display:none!important}
+
 body::before{display:none!important}
 .section-title::before,.section-title::after,.page-title::before,.page-title::after{content:none!important;display:none!important}
 .hero-logo,.hero-card::after{display:none!important}
@@ -1241,14 +1227,148 @@ body::before{display:none!important}
 @media(prefers-reduced-motion:reduce){#holiday-snow-canvas{display:none}}
 </style>
 </head>
-<body data-build="v32">
+<body data-build="v34">
 <div id="splash" aria-hidden="true">
   <img class="splash-image" src="/5-5/splash.png?v=32" alt="">
   <div class="splash-glow"></div>
+  <canvas id="holiday-splash-snow" aria-hidden="true"></canvas>
   <div class="holiday-splash-garland" aria-hidden="true">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 </div>
+
+<script id="holiday-splash-interactive">
+(()=>{
+  const splash=document.getElementById('splash');
+  const canvas=document.getElementById('holiday-splash-snow');
+  if(!splash||!canvas)return;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const random=(a,b)=>a+Math.random()*(b-a);
+  let w=0,h=0,flakes=[],last=0,raf=0,stopped=false,previous=null;
+  const shape=(detailed)=>{
+    const p=new Path2D();
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3,ux=Math.cos(a),uy=Math.sin(a);
+      p.moveTo(0,0);p.lineTo(ux,uy);
+      for(const s of [-1,1]){
+        for(const [at,len] of (detailed?[[.48,.29],[.76,.24]]:[[.70,.31]])){
+          p.moveTo(ux*at,uy*at);
+          p.lineTo(ux*at-Math.cos(a+s*.88)*len,uy*at-Math.sin(a+s*.88)*len);
+        }
+      }
+    }
+    return p;
+  };
+  const shapes=[shape(false),shape(true)];
+  function create(initial){
+    const depth=Math.random();
+    return {x:random(0,w),y:initial?random(0,h):random(-45,-15),
+      r:5.2+depth*9.5+random(0,1.8),speed:23+depth*36,
+      drift:random(-12,12),vx:0,vy:0,angle:random(0,Math.PI*2),
+      spin:random(-.65,.65),phase:random(0,Math.PI*2),
+      alpha:.38+depth*.46,type:depth>.32?1:0};
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(const f of flakes){
+      ctx.save();
+      ctx.translate(f.x,f.y);
+      ctx.rotate(f.angle);
+      ctx.scale(f.r,f.r);
+      ctx.globalAlpha=f.alpha;
+      ctx.strokeStyle=f.type?'#f4fcff':'#cceeff';
+      ctx.lineWidth=Math.max(.085,1.05/f.r);
+      ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.stroke(shapes[f.type]);
+      ctx.restore();
+    }
+  }
+  function resize(){
+    w=splash.clientWidth||innerWidth;h=splash.clientHeight||innerHeight;
+    const d=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    ctx.setTransform(d,0,0,d,0,0);
+    const count=Math.min(145,Math.max(58,Math.round(w*h/4800)));
+    flakes=Array.from({length:count},()=>create(true));
+    draw();
+  }
+  function scatter(x,y,dx=0,dy=0){
+    const radius=125;
+    for(const f of flakes){
+      const ox=f.x-x,oy=f.y-y,d=Math.hypot(ox,oy);
+      if(d>=radius)continue;
+      const power=(1-d/radius);
+      const a=d>.2?Math.atan2(oy,ox):random(0,Math.PI*2);
+      f.vx=Math.max(-340,Math.min(340,f.vx+(Math.cos(a)*210+dx*4)*power));
+      f.vy=Math.max(-340,Math.min(340,f.vy+(Math.sin(a)*210+dy*4)*power));
+    }
+  }
+  function move(x,y){
+    if(reduced.matches||stopped)return;
+    const rect=splash.getBoundingClientRect();
+    x-=rect.left;y-=rect.top;
+    const dx=previous?x-previous.x:0,dy=previous?y-previous.y:0;
+    const steps=Math.min(16,Math.max(1,Math.ceil(Math.hypot(dx,dy)/30)));
+    for(let i=1;i<=steps;i++){
+      const t=i/steps;scatter(x-dx*(1-t),y-dy*(1-t),dx/steps,dy/steps);
+    }
+    previous={x,y};
+  }
+  function reset(){previous=null}
+  function pointer(e){if(e.type==='pointerdown')reset();move(e.clientX,e.clientY)}
+  function touch(e){if(e.type==='touchstart')reset();if(e.touches.length)move(e.touches[0].clientX,e.touches[0].clientY)}
+  const pointerEvents='PointerEvent' in window;
+  const events=pointerEvents?['pointerdown','pointermove']:['touchstart','touchmove'];
+  const ends=pointerEvents?['pointerup','pointercancel','pointerleave']:['touchend','touchcancel'];
+  const handler=pointerEvents?pointer:touch;
+  for(const name of events)splash.addEventListener(name,handler,{passive:true});
+  for(const name of ends)splash.addEventListener(name,reset,{passive:true});
+  function frame(t){
+    raf=0;
+    if(stopped||document.hidden||reduced.matches)return;
+    if(!splash.isConnected||splash.classList.contains('hide')){stop();return}
+    const dt=Math.min(.04,(t-(last||t))/1000);last=t;
+    for(let i=0;i<flakes.length;i++){
+      const f=flakes[i];
+      f.x+=(f.drift+Math.sin(t*.0016+f.phase)*12+f.vx)*dt;
+      f.y+=(f.speed+f.vy)*dt;
+      f.angle+=f.spin*dt+f.vx*dt*.009;
+      f.vx*=Math.exp(-2.2*dt);f.vy*=Math.exp(-2.2*dt);
+      if(f.y>h+30){flakes[i]=create(false);continue}
+      if(f.y<-90){f.y=-45;f.vy=0}
+      if(f.x<-35)f.x=w+35;if(f.x>w+35)f.x=-35;
+    }
+    draw();raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    if(stopped)return;
+    if(raf)cancelAnimationFrame(raf);raf=0;last=0;
+    if(!document.hidden&&!reduced.matches)raf=requestAnimationFrame(frame);
+    else if(reduced.matches)draw();
+  }
+  const observer=new MutationObserver(()=>{
+    if(splash.classList.contains('hide')||splash.style.display==='none')stop();
+  });
+  function stop(){
+    if(stopped)return;stopped=true;
+    if(raf)cancelAnimationFrame(raf);raf=0;observer.disconnect();
+    window.removeEventListener('resize',resize);
+    document.removeEventListener('visibilitychange',sync);
+    if(reduced.removeEventListener)reduced.removeEventListener('change',sync);
+    else if(reduced.removeListener)reduced.removeListener(sync);
+    for(const name of events)splash.removeEventListener(name,handler);
+    for(const name of ends)splash.removeEventListener(name,reset);
+  }
+  observer.observe(splash,{attributes:true,attributeFilter:['class','style']});
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',sync);
+  if(reduced.addEventListener)reduced.addEventListener('change',sync);
+  else if(reduced.addListener)reduced.addListener(sync);
+  resize();sync();
+})();
+</script>
 
 <header class="app-header">
   <div class="holiday-garland" aria-hidden="true">
@@ -1944,7 +2064,7 @@ setTimeout(() => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/5-5/sw.js?v=32').catch(() => {});
+    navigator.serviceWorker.register('/5-5/sw.js?v=34').catch(() => {});
   });
 }
 </script>
@@ -3037,7 +3157,7 @@ document.addEventListener('keydown',event=>{
 // Даже если ниже одна из функций интерфейса даст ошибку, окно выбора всё равно появится.
 window.addEventListener('load',()=>{
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('/5-5/sw.js?v=32').catch(error=>console.warn('service worker',error));
+    navigator.serviceWorker.register('/5-5/sw.js?v=34').catch(error=>console.warn('service worker',error));
   }
   setTimeout(()=>maybeShowPushOnboarding().catch(error=>console.warn('push onboarding',error)),1200);
 });
