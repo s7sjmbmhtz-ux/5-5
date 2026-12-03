@@ -1227,7 +1227,7 @@ body::before{display:none!important}
 @media(prefers-reduced-motion:reduce){#holiday-snow-canvas{display:none}}
 </style>
 </head>
-<body data-build="v34">
+<body data-build="v35">
 <div id="splash" aria-hidden="true">
   <img class="splash-image" src="/5-5/splash.png?v=32" alt="">
   <div class="splash-glow"></div>
@@ -2064,7 +2064,7 @@ setTimeout(() => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/5-5/sw.js?v=34').catch(() => {});
+    navigator.serviceWorker.register('/5-5/sw.js?v=35').catch(() => {});
   });
 }
 </script>
@@ -3157,7 +3157,7 @@ document.addEventListener('keydown',event=>{
 // Даже если ниже одна из функций интерфейса даст ошибку, окно выбора всё равно появится.
 window.addEventListener('load',()=>{
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('/5-5/sw.js?v=34').catch(error=>console.warn('service worker',error));
+    navigator.serviceWorker.register('/5-5/sw.js?v=35').catch(error=>console.warn('service worker',error));
   }
   setTimeout(()=>maybeShowPushOnboarding().catch(error=>console.warn('push onboarding',error)),1200);
 });
@@ -3171,15 +3171,102 @@ try{loadAppData();}catch(error){console.warn('loadAppData',error)}
 try{setupRealtimeUpdates();}catch(error){console.warn('setupRealtimeUpdates',error)}
 </script>
 <script id="holiday-interactive-snow">
-(()=>{const canvas=document.createElement('canvas');canvas.id='holiday-snow-canvas';canvas.setAttribute('aria-hidden','true');document.body.appendChild(canvas);
-const ctx=canvas.getContext('2d');if(!ctx)return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');let w=0,h=0,flakes=[],last=0,raf=0;const rand=(a,b)=>a+Math.random()*(b-a);
-function make(initial){return {x:rand(0,w),y:initial?rand(0,h):rand(-40,-5),r:rand(1.2,4.3),v:rand(15,48),dx:rand(-9,9),vx:0,vy:0,angle:rand(0,6.28),spin:rand(-.5,.5),alpha:rand(.22,.75)}}
-function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.min(95,Math.max(32,Math.round(w*h/10000)))},()=>make(true))}
-function scatter(x,y){for(const f of flakes){const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy);if(d<100&&d>0.1){const force=(1-d/100)*150;f.vx=Math.max(-190,Math.min(190,f.vx+dx/d*force));f.vy=Math.max(-160,Math.min(160,f.vy+dy/d*force))}}}
-window.addEventListener('pointermove',e=>scatter(e.clientX,e.clientY),{passive:true});window.addEventListener('touchmove',e=>{if(e.touches.length)scatter(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});window.addEventListener('resize',resize,{passive:true});
-function frame(t){raf=0;if(document.hidden||reduced.matches)return;const dt=Math.min(.04,(t-(last||t))/1000);last=t;ctx.clearRect(0,0,w,h);const light=document.documentElement.dataset.theme==='light';for(let i=0;i<flakes.length;i++){const f=flakes[i];f.x+=(f.dx+f.vx+Math.sin(t*.001+f.angle)*6)*dt;f.y+=(f.v+f.vy)*dt;f.vx*=Math.exp(-2.2*dt);f.vy*=Math.exp(-2.2*dt);f.angle+=f.spin*dt;if(f.y>h+12){flakes[i]=make(false);continue}if(f.x<-12)f.x=w+12;if(f.x>w+12)f.x=-12;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.globalAlpha=f.alpha;ctx.strokeStyle=light?'#6999b7':'#effaff';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=.75;ctx.lineCap='round';if(f.r<2.1){ctx.beginPath();ctx.arc(0,0,f.r*.65,0,Math.PI*2);ctx.fill()}else{ctx.beginPath();for(let j=0;j<6;j++){const a=j*Math.PI/3,ex=Math.cos(a)*f.r,ey=Math.sin(a)*f.r;ctx.moveTo(0,0);ctx.lineTo(ex,ey);for(const b of [-.65,.65]){ctx.moveTo(ex*.67,ey*.67);ctx.lineTo(ex*.67-Math.cos(a+b)*f.r*.32,ey*.67-Math.sin(a+b)*f.r*.32)}}ctx.stroke()}ctx.restore()}raf=requestAnimationFrame(frame)}
-function sync(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(!document.hidden&&!reduced.matches)raf=requestAnimationFrame(frame);else ctx.clearRect(0,0,w,h)}resize();document.addEventListener('visibilitychange',sync);if(reduced.addEventListener)reduced.addEventListener('change',sync);sync()})();
+(()=>{
+  const canvas=document.createElement('canvas');
+  canvas.id='holiday-snow-canvas';
+  canvas.setAttribute('aria-hidden','true');
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');if(!ctx)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const random=(a,b)=>a+Math.random()*(b-a);
+  let w=0,h=0,flakes=[],last=0,raf=0,previous=null;
+  const shape=(detailed)=>{
+    const p=new Path2D();
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3,ux=Math.cos(a),uy=Math.sin(a);
+      p.moveTo(0,0);p.lineTo(ux,uy);
+      for(const s of [-1,1]){
+        for(const [at,len] of (detailed?[[.48,.29],[.76,.24]]:[[.70,.31]])){
+          p.moveTo(ux*at,uy*at);
+          p.lineTo(ux*at-Math.cos(a+s*.88)*len,uy*at-Math.sin(a+s*.88)*len);
+        }
+      }
+    }
+    return p;
+  };
+  const shapes=[shape(false),shape(true)];
+  function make(initial){
+    const depth=Math.random();
+    return {x:random(0,w),y:initial?random(0,h):random(-35,-12),
+      r:(5.2+depth*9.5+random(0,1.8))*.78,speed:18+depth*29,
+      drift:random(-10,10),vx:0,vy:0,angle:random(0,Math.PI*2),
+      spin:random(-.52,.52),phase:random(0,Math.PI*2),
+      alpha:.28+depth*.46,type:depth>.32?1:0};
+  }
+  function resize(){
+    w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    ctx.setTransform(d,0,0,d,0,0);
+    flakes=Array.from({length:Math.min(110,Math.max(42,Math.round(w*h/7800)))},()=>make(true));
+  }
+  function scatter(x,y,dx=0,dy=0){
+    const radius=110;
+    for(const f of flakes){
+      const ox=f.x-x,oy=f.y-y,d=Math.hypot(ox,oy);
+      if(d>=radius)continue;
+      const power=1-d/radius;
+      const a=d>.2?Math.atan2(oy,ox):random(0,Math.PI*2);
+      f.vx=Math.max(-300,Math.min(300,f.vx+(Math.cos(a)*180+dx*3)*power));
+      f.vy=Math.max(-300,Math.min(300,f.vy+(Math.sin(a)*180+dy*3)*power));
+    }
+  }
+  function move(x,y){
+    if(reduced.matches||document.documentElement.dataset.accessibility==='on')return;
+    const dx=previous?x-previous.x:0,dy=previous?y-previous.y:0;
+    const steps=Math.min(12,Math.max(1,Math.ceil(Math.hypot(dx,dy)/30)));
+    for(let i=1;i<=steps;i++){const t=i/steps;scatter(x-dx*(1-t),y-dy*(1-t),dx/steps,dy/steps)}
+    previous={x,y};
+  }
+  function reset(){previous=null}
+  window.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.clientX,e.clientY)},{passive:true});
+  window.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){reset();move(e.clientX,e.clientY)}},{passive:true});
+  window.addEventListener('pointerout',e=>{if(!e.relatedTarget)reset()},{passive:true});
+  window.addEventListener('touchstart',e=>{reset();if(e.touches.length===1)move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  window.addEventListener('touchmove',e=>{if(e.touches.length===1)move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  window.addEventListener('touchend',reset,{passive:true});
+  window.addEventListener('touchcancel',reset,{passive:true});
+  window.addEventListener('resize',resize,{passive:true});
+  function frame(t){
+    raf=0;if(document.hidden||reduced.matches)return;
+    const dt=Math.min(.04,(t-(last||t))/1000);last=t;
+    ctx.clearRect(0,0,w,h);
+    const light=document.documentElement.dataset.theme==='light';
+    if(document.documentElement.dataset.accessibility!=='on'){
+      for(let i=0;i<flakes.length;i++){
+        const f=flakes[i];f.x+=(f.drift+Math.sin(t*.0016+f.phase)*9+f.vx)*dt;
+        f.y+=(f.speed+f.vy)*dt;f.angle+=f.spin*dt+f.vx*dt*.009;
+        f.vx*=Math.exp(-2.2*dt);f.vy*=Math.exp(-2.2*dt);
+        if(f.y>h+25){flakes[i]=make(false);continue}
+        if(f.y<-75){f.y=-35;f.vy=0}
+        if(f.x<-25)f.x=w+25;if(f.x>w+25)f.x=-25;
+        ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.scale(f.r,f.r);
+        ctx.globalAlpha=f.alpha;ctx.strokeStyle=light?'#6999b7':(f.type?'#f4fcff':'#cceeff');
+        ctx.lineWidth=Math.max(.085,.85/f.r);ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.stroke(shapes[f.type]);ctx.restore();
+      }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    if(raf)cancelAnimationFrame(raf);raf=0;last=0;
+    if(!document.hidden&&!reduced.matches)raf=requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,w,h);
+  }
+  resize();document.addEventListener('visibilitychange',sync);
+  if(reduced.addEventListener)reduced.addEventListener('change',sync);
+  else if(reduced.addListener)reduced.addListener(sync);
+  sync();
+})();
 </script>
 </body>
 </html>
