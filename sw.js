@@ -1,12 +1,12 @@
-const CACHE = "5x5-shell-v31";
+const CACHE = "5x5-shell-v32";
 const ASSETS = [
   "/5-5/",
   "/5-5/index.html",
-  "/5-5/manifest.webmanifest?v=31",
-  "/5-5/icon-192.png?v=31",
-  "/5-5/icon-512.png?v=31",
-  "/5-5/apple-touch-icon.png?v=31",
-  "/5-5/splash.png?v=31",
+  "/5-5/manifest.webmanifest?v=32",
+  "/5-5/icon-192.png?v=32",
+  "/5-5/icon-512.png?v=32",
+  "/5-5/apple-touch-icon.png?v=32",
+  "/5-5/splash.png?v=32",
   "/5-5/news.json",
   "/5-5/dashboard.json"
 ];
@@ -35,8 +35,8 @@ self.addEventListener("push", event => {
   const title = data.title || 'БК «5х5»';
   const options = {
     body: data.body || '',
-    icon: '/5-5/icon-192.png?v=31',
-    badge: '/5-5/icon-192.png?v=31',
+    icon: '/5-5/icon-192.png?v=32',
+    badge: '/5-5/icon-192.png?v=32',
     tag: data.tag || '5x5-club',
     data: { url: data.url || '/5-5/' },
     renotify: true
