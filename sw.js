@@ -1,4 +1,4 @@
-const CACHE = "5x5-shell-v32";
+const CACHE = "5x5-shell-v33";
 const ASSETS = [
   "/5-5/",
   "/5-5/index.html",
