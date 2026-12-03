@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="5х5">
-<link rel="manifest" href="/5-5/manifest.webmanifest?v=20">
-<link rel="icon" type="image/png" sizes="192x192" href="/5-5/icon-192.png?v=20">
-<link rel="apple-touch-icon" sizes="180x180" href="/5-5/apple-touch-icon.png?v=20">
+<link rel="manifest" href="/5-5/manifest.webmanifest?v=32">
+<link rel="icon" type="image/png" sizes="192x192" href="/5-5/icon-192.png?v=32">
+<link rel="apple-touch-icon" sizes="180x180" href="/5-5/apple-touch-icon.png?v=32">
 <title>5х5 — баскетбольный клуб</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -883,23 +883,367 @@ body::before{
 }
 </style>
 
+
+<style id="holiday-2026-strong">
+/* ===== УСИЛЕННЫЙ НОВОГОДНИЙ СЛОЙ 2026. Откат — удалением этого блока/ревертом коммита. ===== */
+:root{
+  --winter-frost:#edfaff;
+  --winter-night:#04101a;
+  --winter-red-strong:#ef3f4d;
+  --winter-green-strong:#20a66d;
+  --winter-gold-strong:#ffd86d;
+  --winter-blue-strong:#78dcff;
+}
+
+/* Более выраженный зимний фон */
+body{
+  background:
+    radial-gradient(circle at 8% 0,rgba(120,220,255,.28),transparent 25%),
+    radial-gradient(circle at 92% 10%,rgba(239,63,77,.12),transparent 22%),
+    radial-gradient(circle at 12% 58%,rgba(32,166,109,.08),transparent 28%),
+    radial-gradient(circle at 86% 76%,rgba(255,216,109,.08),transparent 24%),
+    linear-gradient(180deg,#03101b 0,#071321 28%,var(--bg) 62%,var(--bg) 100%)!important;
+}
+body::before{
+  opacity:.72!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.98) 0 1.3px,transparent 1.9px),
+    radial-gradient(circle,rgba(120,220,255,.88) 0 1.15px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.72) 0 1.8px,transparent 2.45px),
+    radial-gradient(circle,rgba(255,216,109,.38) 0 1px,transparent 1.65px)!important;
+  background-size:34px 34px,57px 57px,91px 91px,133px 133px!important;
+  background-position:0 0,15px 19px,41px 8px,63px 31px!important;
+  animation:winterBodySnow 20s linear infinite;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.5;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(120,220,255,.13),transparent 18%),
+    radial-gradient(circle at 88% 26%,rgba(239,63,77,.07),transparent 16%),
+    radial-gradient(circle at 50% 88%,rgba(32,166,109,.055),transparent 20%);
+  animation:winterAurora 7s ease-in-out infinite alternate;
+}
+.app-main{position:relative;z-index:1}
+
+/* Шапка и настоящая заметная гирлянда */
+.app-header{
+  padding-top:calc(env(safe-area-inset-top,0px) + 44px)!important;
+  background:
+    linear-gradient(to bottom,rgba(3,13,22,.995) 66%,rgba(5,17,29,.95) 86%,transparent)!important;
+  box-shadow:0 14px 40px rgba(0,0,0,.18);
+}
+.holiday-garland{
+  top:calc(env(safe-area-inset-top,0px) + 1px)!important;
+  left:4px!important;
+  right:4px!important;
+  height:42px!important;
+  align-items:flex-start!important;
+}
+.holiday-garland::before{
+  top:5px!important;
+  height:18px!important;
+  border-top:2px solid #304a60;
+  border-radius:50% 50% 0 0!important;
+  background:transparent!important;
+  box-shadow:0 -1px 0 rgba(255,255,255,.08)!important;
+}
+.holiday-garland i{
+  width:12px!important;
+  height:18px!important;
+  margin-top:8px!important;
+  border-radius:50% 50% 58% 58%!important;
+  box-shadow:0 0 10px currentColor,0 0 22px currentColor,0 0 34px color-mix(in srgb,currentColor,transparent 45%)!important;
+  animation-duration:1.15s!important;
+}
+.holiday-garland i:nth-child(3n){margin-top:15px!important}
+.holiday-garland i:nth-child(4n){margin-top:20px!important}
+.holiday-garland i:nth-child(5n){margin-top:12px!important}
+.app-header::after{
+  left:0!important;
+  right:0!important;
+  bottom:-2px!important;
+  height:9px!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 12px 0,rgba(239,250,255,.96) 0 8px,transparent 9px) 0 1px/30px 9px repeat-x,
+    linear-gradient(90deg,transparent,var(--winter-blue-strong),var(--winter-gold-strong),var(--winter-red-strong),var(--winter-green-strong),var(--winter-blue-strong),transparent)!important;
+  box-shadow:0 0 18px rgba(120,220,255,.42),0 4px 14px rgba(0,0,0,.25)!important;
+}
+.brand::before,.brand::after{display:none!important}
+.brand-logo{
+  width:56px!important;
+  height:56px!important;
+  border:1px solid rgba(255,216,109,.76)!important;
+  box-shadow:
+    0 0 0 2px rgba(120,220,255,.15),
+    0 0 18px rgba(120,220,255,.35),
+    0 0 28px rgba(255,216,109,.18)!important;
+  animation:holidayLogoGlow 2.4s ease-in-out infinite!important;
+}
+.brand-title{
+  text-shadow:
+    0 0 18px rgba(120,220,255,.22),
+    2px 2px 0 rgba(239,63,77,.18);
+}
+.brand-subtitle{color:#c9dbe5!important}
+
+/* Заголовки и карточки — морозный кант + праздничные акценты */
+.section-title::before,.page-title::before{
+  content:"❄"!important;
+  color:var(--winter-blue-strong)!important;
+  font-size:1.05em;
+  text-shadow:0 0 8px rgba(120,220,255,.72),0 0 18px rgba(120,220,255,.32)!important;
+}
+.section-title::after,.page-title::after{
+  content:"✦";
+  margin-left:7px;
+  color:var(--winter-gold-strong);
+  font-size:.72em;
+  text-shadow:0 0 12px rgba(255,216,109,.5);
+}
+.card,.news-card,.latest-award-card,.birthday-card,.player-card,.tournament-card,.training-card,.menu-card,.modal-sheet{
+  border-color:color-mix(in srgb,var(--border),var(--winter-blue-strong) 44%)!important;
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 0 24px rgba(120,220,255,.018),
+    0 0 22px rgba(120,220,255,.055)!important;
+}
+.card,.training-card,.tournament-card,.player-card,.birthday-card,.menu-card{
+  background:
+    linear-gradient(145deg,rgba(120,220,255,.035),transparent 30%),
+    linear-gradient(320deg,rgba(255,216,109,.025),transparent 30%),
+    var(--card)!important;
+}
+.hero-card{
+  border-color:rgba(120,220,255,.55)!important;
+  background:
+    radial-gradient(circle at 91% 11%,rgba(237,250,255,.21),transparent 27%),
+    radial-gradient(circle at 10% 92%,rgba(32,166,109,.105),transparent 35%),
+    radial-gradient(circle at 66% 8%,rgba(239,63,77,.08),transparent 22%),
+    linear-gradient(125deg,rgba(120,220,255,.13),rgba(255,255,255,.015) 46%,rgba(255,216,109,.09)),
+    var(--card)!important;
+  box-shadow:
+    0 22px 50px rgba(0,0,0,.34),
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 0 26px rgba(120,220,255,.10)!important;
+}
+.hero-card::before{
+  width:235px!important;
+  height:235px!important;
+  right:-104px!important;
+  top:-110px!important;
+  border:9px solid rgba(255,216,109,.15)!important;
+  box-shadow:0 0 26px rgba(255,216,109,.12),inset 0 0 20px rgba(239,63,77,.08);
+  opacity:1!important;
+}
+.hero-card::after{
+  content:"❄"!important;
+  width:auto!important;
+  height:auto!important;
+  right:18px!important;
+  top:18px!important;
+  bottom:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  color:rgba(237,250,255,.16)!important;
+  font-size:76px!important;
+  line-height:1!important;
+  text-shadow:0 0 22px rgba(120,220,255,.24)!important;
+  opacity:1!important;
+}
+.hero-logo{
+  opacity:.68!important;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.38)) drop-shadow(0 0 18px rgba(120,220,255,.12))!important;
+}
+.news-card{
+  background:
+    linear-gradient(135deg,rgba(239,63,77,.13),transparent 38%),
+    linear-gradient(315deg,rgba(32,166,109,.11),transparent 42%),
+    radial-gradient(circle at 90% 15%,rgba(255,216,109,.09),transparent 22%),
+    var(--card)!important;
+}
+.winner-pill,.metric-pill,.date-pill,.player-role,.honorary-label{
+  border-color:rgba(255,216,109,.48)!important;
+  box-shadow:0 0 14px rgba(255,216,109,.08);
+}
+
+/* Нижняя навигация тоже получает гирлянду */
+.bottom-nav{
+  background:linear-gradient(180deg,rgba(4,14,24,.97),rgba(3,10,18,.995))!important;
+  border-top-color:rgba(120,220,255,.35)!important;
+  box-shadow:0 -12px 34px rgba(1,8,15,.55)!important;
+}
+.bottom-nav::before{
+  top:-7px!important;
+  height:11px!important;
+  opacity:1!important;
+  filter:none!important;
+  background:
+    radial-gradient(circle,rgba(239,63,77,1) 0 3px,transparent 4px) 0 1px/48px 10px repeat-x,
+    radial-gradient(circle,rgba(255,216,109,1) 0 3px,transparent 4px) 12px 1px/48px 10px repeat-x,
+    radial-gradient(circle,rgba(32,166,109,1) 0 3px,transparent 4px) 24px 1px/48px 10px repeat-x,
+    radial-gradient(circle,rgba(120,220,255,1) 0 3px,transparent 4px) 36px 1px/48px 10px repeat-x!important;
+  box-shadow:0 0 13px rgba(120,220,255,.35)!important;
+}
+.nav-button.active{
+  box-shadow:inset 0 0 0 1px rgba(255,216,109,.16),0 0 14px rgba(255,106,0,.08);
+}
+
+/* Заставка: короткая "живая сцена" вместо почти статичной картинки */
+#splash{
+  background:#02070d!important;
+  overflow:hidden!important;
+}
+#splash::before{
+  inset:0!important;
+  z-index:3!important;
+  background:
+    linear-gradient(180deg,rgba(1,6,11,.10),rgba(1,6,11,.03) 42%,rgba(1,6,11,.48)),
+    radial-gradient(circle at 50% 17%,rgba(120,220,255,.20),transparent 34%),
+    radial-gradient(circle at 10% 58%,rgba(32,166,109,.07),transparent 26%),
+    radial-gradient(circle at 92% 62%,rgba(239,63,77,.07),transparent 24%)!important;
+}
+#splash::after{
+  inset:-180px -20px 0!important;
+  z-index:6!important;
+  opacity:.92!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.98) 0 1.7px,transparent 2.3px),
+    radial-gradient(circle,rgba(120,220,255,.94) 0 1.25px,transparent 1.9px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.2px,transparent 2.9px),
+    radial-gradient(circle,rgba(255,216,109,.55) 0 1.1px,transparent 1.7px)!important;
+  background-size:38px 38px,61px 61px,96px 96px,143px 143px!important;
+  background-position:0 0,17px 22px,41px 9px,72px 31px!important;
+  animation:holidaySplashSnowStrong 5.2s linear infinite!important;
+}
+.splash-image{
+  transform-origin:50% 44%;
+  filter:saturate(1.08) contrast(1.06) brightness(.98);
+  animation:holidaySplashCinema 2.8s cubic-bezier(.16,.84,.35,1) both!important;
+}
+.splash-glow{
+  z-index:5!important;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 29%,rgba(120,220,255,.20),transparent 34%),
+    radial-gradient(circle at 50% 76%,rgba(255,216,109,.11),transparent 28%),
+    linear-gradient(112deg,transparent 26%,rgba(255,255,255,.075) 48%,transparent 66%)!important;
+  animation:holidaySplashGlowStrong 1.55s ease-in-out infinite alternate!important;
+}
+.splash-glow::before{
+  content:"";
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:-70%;
+  width:42%;
+  transform:skewX(-11deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),rgba(120,220,255,.08),transparent);
+  filter:blur(8px);
+  animation:holidaySplashSweep 2.7s ease-in-out infinite;
+}
+.holiday-splash-garland{
+  left:1%!important;
+  right:1%!important;
+  top:calc(env(safe-area-inset-top,0px) + 8px)!important;
+  height:52px!important;
+}
+.holiday-splash-garland::before{
+  top:6px!important;
+  height:20px!important;
+  border-top:3px solid rgba(45,68,88,.98);
+  border-radius:50%;
+  background:transparent!important;
+}
+.holiday-splash-garland i{
+  width:14px!important;
+  height:21px!important;
+  margin-top:10px!important;
+  box-shadow:0 0 12px currentColor,0 0 25px currentColor,0 0 40px color-mix(in srgb,currentColor,transparent 42%)!important;
+  animation-duration:1.05s!important;
+}
+.holiday-splash-garland i:nth-child(3n){margin-top:17px!important}
+.holiday-splash-garland i:nth-child(4n){margin-top:23px!important}
+.holiday-splash-garland i:nth-child(5n){margin-top:14px!important}
+
+/* Светлая тема остаётся читаемой, но тоже праздничной */
+[data-theme="light"] body{
+  background:
+    radial-gradient(circle at 8% 0,rgba(120,220,255,.34),transparent 26%),
+    radial-gradient(circle at 92% 8%,rgba(239,63,77,.11),transparent 20%),
+    linear-gradient(180deg,#e9f9ff 0,#f4f2ee 38%,#f4f2ee 100%)!important;
+}
+[data-theme="light"] .app-header{
+  background:linear-gradient(to bottom,rgba(235,249,255,.995) 66%,rgba(244,242,238,.95) 86%,transparent)!important;
+}
+[data-theme="light"] .bottom-nav{
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(246,249,252,.995))!important;
+}
+
+/* Анимации */
+@keyframes winterBodySnow{
+  from{background-position:0 -30px,15px -90px,41px -150px,63px -210px}
+  to{background-position:0 210px,15px 150px,41px 90px,63px 30px}
+}
+@keyframes winterAurora{
+  from{opacity:.34;transform:scale(1)}
+  to{opacity:.58;transform:scale(1.02)}
+}
+@keyframes holidaySplashSnowStrong{
+  from{transform:translate3d(0,-90px,0)}
+  to{transform:translate3d(12px,250px,0)}
+}
+@keyframes holidaySplashCinema{
+  0%{transform:scale(1.14) translateY(10px);filter:saturate(.88) contrast(1.03) brightness(.78)}
+  45%{filter:saturate(1.05) contrast(1.06) brightness(.98)}
+  100%{transform:scale(1.035) translateY(0);filter:saturate(1.08) contrast(1.06) brightness(1)}
+}
+@keyframes holidaySplashGlowStrong{
+  from{opacity:.58}
+  to{opacity:1}
+}
+@keyframes holidaySplashSweep{
+  0%{left:-70%;opacity:0}
+  18%{opacity:.72}
+  72%{opacity:.5}
+  100%{left:135%;opacity:0}
+}
+
+@media(max-width:390px){
+  .app-header{padding-top:calc(env(safe-area-inset-top,0px) + 41px)!important}
+  .brand-logo{width:50px!important;height:50px!important}
+  .holiday-garland i{width:10px!important;height:16px!important}
+  .holiday-splash-garland i{width:12px!important;height:19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after,.splash-image,.splash-glow,.splash-glow::before,#splash::after,
+  .holiday-garland i,.holiday-splash-garland i,.brand-logo{animation:none!important}
+}
+</style>
+
 </head>
-<body data-build="v31">
+<body data-build="v32">
 <div id="splash" aria-hidden="true">
-  <img class="splash-image" src="/5-5/splash.png?v=15" alt="">
+  <img class="splash-image" src="/5-5/splash.png?v=32" alt="">
   <div class="splash-glow"></div>
   <div class="holiday-splash-garland" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 </div>
 
 <header class="app-header">
   <div class="holiday-garland" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
   <div class="header-inner">
     <div class="brand">
-      <img class="brand-logo" src="/5-5/icon-192.png?v=20" alt="Логотип клуба 5х5">
+      <img class="brand-logo" src="/5-5/icon-192.png?v=32" alt="Логотип клуба 5х5">
       <div class="brand-copy">
         <h1 class="brand-title">5х5</h1>
         <p class="brand-subtitle">Мастерство не пропьёшь!</p>
@@ -1587,7 +1931,7 @@ setTimeout(() => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/5-5/sw.js?v=31').catch(() => {});
+    navigator.serviceWorker.register('/5-5/sw.js?v=32').catch(() => {});
   });
 }
 </script>
@@ -1904,7 +2248,7 @@ function hideSplash() {
   setTimeout(()=>{
     splash.classList.add('hide');
     setTimeout(()=>splash.remove(),800);
-  },1800);
+  },2200);
 }
 
 function setTheme(theme) {
@@ -2083,7 +2427,7 @@ function renderHomePage() {
   el('homeNews').innerHTML=appNews?.show?`<article class="news-card"><p class="eyebrow">Новости клуба</p><h2>${escapeHtml(appNews.title||'Новости клуба')}</h2><p>${escapeHtml(appNews.text||'')}</p></article>`:'';
   el('homeHero').innerHTML=`
     <article class="hero-card">
-      <img class="hero-logo" src="/5-5/icon-512.png?v=15" alt="" aria-hidden="true">
+      <img class="hero-logo" src="/5-5/icon-512.png?v=32" alt="" aria-hidden="true">
       <div class="hero-content">
         <p class="eyebrow">${escapeHtml(appDashboard?.title||'Ближайшая тренировка')}</p>
         <h2 class="hero-date">${escapeHtml(next.date)}</h2>
@@ -2680,7 +3024,7 @@ document.addEventListener('keydown',event=>{
 // Даже если ниже одна из функций интерфейса даст ошибку, окно выбора всё равно появится.
 window.addEventListener('load',()=>{
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('/5-5/sw.js?v=31').catch(error=>console.warn('service worker',error));
+    navigator.serviceWorker.register('/5-5/sw.js?v=32').catch(error=>console.warn('service worker',error));
   }
   setTimeout(()=>maybeShowPushOnboarding().catch(error=>console.warn('push onboarding',error)),1200);
 });
