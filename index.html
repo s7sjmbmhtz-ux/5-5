@@ -527,58 +527,153 @@ input[type="file"] {padding:9px}input[type="file"]::file-selector-button {margin
 <style id="holiday-2026">
 /* ===== НОВОГОДНИЙ ДИЗАЙН 2026. Удалить этот блок для полного отката. ===== */
 :root{
-  --winter-ice:#dff5ff;
-  --winter-blue:#8fd8ff;
-  --winter-deep:#17324b;
-  --winter-gold:#f4d58a;
+  --winter-ice:#e7f8ff;
+  --winter-blue:#78d7ff;
+  --winter-deep:#0e2740;
+  --winter-gold:#ffd66b;
+  --winter-red:#d9343f;
+  --winter-green:#16865a;
 }
+
 body{
   background:
-    radial-gradient(circle at 12% 4%,rgba(143,216,255,.12),transparent 22%),
-    radial-gradient(circle at 88% 2%,rgba(244,213,138,.08),transparent 20%),
-    linear-gradient(180deg,rgba(16,35,52,.35),transparent 34%),
-    var(--bg);
+    radial-gradient(circle at 12% 2%,rgba(120,215,255,.18),transparent 25%),
+    radial-gradient(circle at 86% 7%,rgba(255,214,107,.11),transparent 20%),
+    radial-gradient(circle at 52% 42%,rgba(22,134,90,.05),transparent 34%),
+    linear-gradient(180deg,#07111d 0,var(--bg) 34%,var(--bg) 100%);
 }
+
 body::before{
   content:"";
   position:fixed;
-  inset:0 0 auto 0;
-  height:118px;
+  inset:0;
   pointer-events:none;
-  z-index:55;
-  opacity:.72;
-  background:
-    radial-gradient(circle at 7% 22%,rgba(255,255,255,.88) 0 1.5px,transparent 2px),
-    radial-gradient(circle at 18% 58%,rgba(223,245,255,.82) 0 1.2px,transparent 1.8px),
-    radial-gradient(circle at 31% 30%,rgba(255,255,255,.72) 0 1.6px,transparent 2.2px),
-    radial-gradient(circle at 45% 68%,rgba(143,216,255,.72) 0 1.3px,transparent 1.9px),
-    radial-gradient(circle at 61% 28%,rgba(255,255,255,.84) 0 1.5px,transparent 2px),
-    radial-gradient(circle at 73% 62%,rgba(223,245,255,.78) 0 1.2px,transparent 1.8px),
-    radial-gradient(circle at 88% 34%,rgba(255,255,255,.82) 0 1.5px,transparent 2px),
-    radial-gradient(circle at 96% 74%,rgba(143,216,255,.66) 0 1.3px,transparent 1.9px);
+  z-index:0;
+  opacity:.46;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.82) 0 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(120,215,255,.65) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.58) 0 1.2px,transparent 1.8px);
+  background-size:42px 42px,67px 67px,93px 93px;
+  background-position:0 0,15px 19px,31px 8px;
 }
+
 .app-header{
+  padding-top:calc(env(safe-area-inset-top,0px) + 30px)!important;
   background:
-    linear-gradient(to bottom,rgba(10,18,28,.98) 74%,rgba(10,18,28,.82) 88%,transparent);
+    linear-gradient(to bottom,rgba(6,15,25,.99) 72%,rgba(6,15,25,.90) 88%,transparent)!important;
+  overflow:visible;
 }
+
 .app-header::after{
   content:"";
   position:absolute;
-  left:14px;
-  right:14px;
-  bottom:2px;
-  height:2px;
+  left:12px;
+  right:12px;
+  bottom:0;
+  height:3px;
+  border-radius:3px;
   pointer-events:none;
-  opacity:.72;
-  background:linear-gradient(90deg,transparent,var(--winter-blue),var(--winter-gold),var(--winter-blue),transparent);
-  box-shadow:0 0 12px rgba(143,216,255,.35);
+  background:linear-gradient(90deg,transparent,var(--winter-blue),var(--winter-gold),var(--winter-red),var(--winter-green),var(--winter-blue),transparent);
+  box-shadow:0 0 18px rgba(120,215,255,.42);
+}
+
+.holiday-garland{
+  position:absolute;
+  top:calc(env(safe-area-inset-top,0px) + 4px);
+  left:10px;
+  right:10px;
+  height:24px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-around;
+  z-index:2;
+  pointer-events:none;
+}
+.holiday-garland::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:4px;
+  height:2px;
+  background:#263749;
+  border-radius:50%;
+  box-shadow:0 1px 0 rgba(255,255,255,.08);
+}
+.holiday-garland i{
+  position:relative;
+  width:9px;
+  height:13px;
+  margin-top:5px;
+  border-radius:50% 50% 55% 55%;
+  background:var(--winter-gold);
+  box-shadow:0 0 8px currentColor,0 0 15px currentColor;
+  color:var(--winter-gold);
+  animation:holidayBulb 1.8s ease-in-out infinite alternate;
+}
+.holiday-garland i::before{
+  content:"";
+  position:absolute;
+  width:5px;
+  height:4px;
+  left:2px;
+  top:-3px;
+  border-radius:2px;
+  background:#596473;
+}
+.holiday-garland i:nth-child(4n+1){background:var(--winter-red);color:var(--winter-red)}
+.holiday-garland i:nth-child(4n+2){background:var(--winter-blue);color:var(--winter-blue);animation-delay:.35s}
+.holiday-garland i:nth-child(4n+3){background:var(--winter-green);color:var(--winter-green);animation-delay:.7s}
+.holiday-garland i:nth-child(4n){background:var(--winter-gold);color:var(--winter-gold);animation-delay:1.05s}
+
+.brand{
+  position:relative;
+  z-index:3;
 }
 .brand-logo{
-  border-color:rgba(143,216,255,.72)!important;
+  border-color:rgba(120,215,255,.78)!important;
   box-shadow:
-    0 0 0 1px rgba(255,255,255,.08),
-    0 0 20px rgba(143,216,255,.20)!important;
+    0 0 0 1px rgba(255,255,255,.10),
+    0 0 24px rgba(120,215,255,.28)!important;
 }
+/* Шапка Деда Мороза поверх логотипа в шапке приложения */
+.brand::before{
+  content:"";
+  position:absolute;
+  z-index:6;
+  left:1px;
+  top:-9px;
+  width:42px;
+  height:27px;
+  background:linear-gradient(145deg,#f14b55 0,#c91f2d 72%);
+  clip-path:polygon(5% 82%,26% 17%,78% 0,100% 75%);
+  transform:rotate(-12deg);
+  border-radius:20px 24px 6px 6px;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.26));
+}
+.brand::after{
+  content:"";
+  position:absolute;
+  z-index:7;
+  left:2px;
+  top:11px;
+  width:43px;
+  height:8px;
+  border-radius:999px;
+  background:#fff;
+  box-shadow:32px -17px 0 -11px #fff,0 0 8px rgba(255,255,255,.25);
+  transform:rotate(-5deg);
+}
+
+.section-title::before,
+.page-title::before{
+  content:"❄";
+  color:var(--winter-blue);
+  margin-right:8px;
+  text-shadow:0 0 10px rgba(120,215,255,.42);
+}
+
 .card,
 .hero-card,
 .news-card,
@@ -587,60 +682,204 @@ body::before{
 .player-card,
 .tournament-card,
 .training-card{
-  border-color:color-mix(in srgb,var(--border),var(--winter-blue) 18%);
+  border-color:color-mix(in srgb,var(--border),var(--winter-blue) 30%)!important;
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,.05),
+    0 0 22px rgba(120,215,255,.035);
 }
+
 .hero-card{
   background:
-    radial-gradient(circle at 92% 10%,rgba(223,245,255,.10),transparent 26%),
-    linear-gradient(125deg,rgba(143,216,255,.07),rgba(255,255,255,.015) 46%,rgba(244,213,138,.035)),
-    var(--card);
-  box-shadow:
-    var(--shadow),
-    inset 0 1px 0 rgba(255,255,255,.035);
+    radial-gradient(circle at 88% 12%,rgba(231,248,255,.17),transparent 27%),
+    radial-gradient(circle at 12% 90%,rgba(22,134,90,.08),transparent 35%),
+    linear-gradient(125deg,rgba(120,215,255,.10),rgba(255,255,255,.02) 46%,rgba(255,214,107,.06)),
+    var(--card)!important;
 }
-.card,
-.latest-award-card,
-.birthday-card{
-  box-shadow:
-    var(--shadow),
-    inset 0 1px 0 rgba(255,255,255,.025);
+.hero-card::after{
+  content:"❄";
+  position:absolute;
+  right:18px;
+  top:18px;
+  font-size:62px;
+  line-height:1;
+  color:rgba(231,248,255,.10);
+  text-shadow:0 0 24px rgba(120,215,255,.12);
+  pointer-events:none;
 }
+
+.news-card{
+  background:
+    linear-gradient(135deg,rgba(217,52,63,.09),transparent 38%),
+    linear-gradient(315deg,rgba(22,134,90,.08),transparent 38%),
+    var(--card)!important;
+}
+
 .primary-button{
+  background:linear-gradient(135deg,var(--orange),#ee7a1d)!important;
   box-shadow:
-    0 12px 28px rgba(255,106,0,.20),
-    0 0 0 1px rgba(244,213,138,.12) inset;
+    0 12px 28px rgba(255,106,0,.22),
+    0 0 0 1px rgba(255,214,107,.22) inset,
+    0 0 16px rgba(255,214,107,.08)!important;
 }
 .secondary-button,
 .ghost-button{
-  border-color:color-mix(in srgb,var(--border),var(--winter-blue) 22%);
+  border-color:color-mix(in srgb,var(--border),var(--winter-blue) 30%)!important;
 }
+
 .winner-pill,
 .metric-pill,
 .date-pill{
-  box-shadow:0 0 14px rgba(143,216,255,.08);
+  border-color:rgba(255,214,107,.34)!important;
+  box-shadow:0 0 16px rgba(255,214,107,.08);
 }
+
 .bottom-nav{
-  border-top-color:color-mix(in srgb,var(--border),var(--winter-blue) 20%)!important;
-  box-shadow:0 -10px 30px rgba(9,18,30,.20);
+  background:
+    linear-gradient(180deg,rgba(10,20,31,.96),rgba(7,14,24,.99))!important;
+  border-top-color:rgba(120,215,255,.28)!important;
+  box-shadow:0 -10px 32px rgba(3,10,18,.40)!important;
 }
+.bottom-nav::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-2px;
+  height:3px;
+  background:linear-gradient(90deg,var(--winter-red),var(--winter-gold),var(--winter-green),var(--winter-blue),var(--winter-red));
+  opacity:.65;
+  filter:blur(.2px);
+}
+
+/* Загрузочный экран — праздничная анимированная версия без тяжёлого видео */
+#splash{
+  background:#050b13!important;
+  overflow:hidden;
+}
+#splash::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(3,9,16,.20),rgba(3,9,16,.10) 48%,rgba(3,9,16,.42)),
+    radial-gradient(circle at 50% 18%,rgba(120,215,255,.12),transparent 35%);
+}
+#splash::after{
+  content:"";
+  position:absolute;
+  inset:-120px 0 0;
+  z-index:5;
+  pointer-events:none;
+  opacity:.72;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,transparent 2px),
+    radial-gradient(circle,rgba(120,215,255,.86) 0 1.1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.66) 0 1.8px,transparent 2.4px);
+  background-size:48px 48px,73px 73px,105px 105px;
+  background-position:0 0,17px 22px,41px 9px;
+  animation:holidaySnow 8s linear infinite;
+}
+.splash-image{
+  transform:scale(1.03);
+  animation:holidaySplashZoom 5.2s ease-out both;
+}
+.splash-glow{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 30%,rgba(120,215,255,.16),transparent 38%),
+    radial-gradient(circle at 50% 78%,rgba(255,214,107,.08),transparent 28%);
+  animation:holidayGlowPulse 2.4s ease-in-out infinite alternate;
+}
+.holiday-splash-garland{
+  position:absolute;
+  z-index:7;
+  left:3%;
+  right:3%;
+  top:calc(env(safe-area-inset-top,0px) + 12px);
+  height:34px;
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-start;
+  pointer-events:none;
+}
+.holiday-splash-garland::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:5px;
+  height:2px;
+  background:rgba(37,54,70,.95);
+}
+.holiday-splash-garland i{
+  width:11px;
+  height:17px;
+  margin-top:6px;
+  border-radius:50% 50% 58% 58%;
+  background:var(--winter-gold);
+  color:var(--winter-gold);
+  box-shadow:0 0 9px currentColor,0 0 18px currentColor;
+  animation:holidayBulb 1.6s ease-in-out infinite alternate;
+}
+.holiday-splash-garland i:nth-child(4n+1){background:var(--winter-red);color:var(--winter-red)}
+.holiday-splash-garland i:nth-child(4n+2){background:var(--winter-blue);color:var(--winter-blue);animation-delay:.25s}
+.holiday-splash-garland i:nth-child(4n+3){background:var(--winter-green);color:var(--winter-green);animation-delay:.5s}
+.holiday-splash-garland i:nth-child(4n){background:var(--winter-gold);color:var(--winter-gold);animation-delay:.75s}
+
+@keyframes holidayBulb{
+  from{opacity:.52;filter:brightness(.78)}
+  to{opacity:1;filter:brightness(1.35)}
+}
+@keyframes holidaySnow{
+  from{transform:translateY(-80px)}
+  to{transform:translateY(160px)}
+}
+@keyframes holidaySplashZoom{
+  from{transform:scale(1.10)}
+  to{transform:scale(1.03)}
+}
+@keyframes holidayGlowPulse{
+  from{opacity:.72}
+  to{opacity:1}
+}
+
 @media (prefers-reduced-motion:no-preference){
-  .brand-logo{
-    animation:holidayGlow 4.8s ease-in-out infinite;
-  }
+  .brand-logo{animation:holidayLogoGlow 3.8s ease-in-out infinite}
 }
-@keyframes holidayGlow{
+@keyframes holidayLogoGlow{
   0%,100%{filter:none}
-  50%{filter:drop-shadow(0 0 5px rgba(143,216,255,.22))}
+  50%{filter:drop-shadow(0 0 7px rgba(120,215,255,.28))}
 }
+
 [data-theme="light"] body{
   background:
-    radial-gradient(circle at 12% 4%,rgba(143,216,255,.18),transparent 24%),
-    radial-gradient(circle at 88% 2%,rgba(244,213,138,.12),transparent 20%),
-    linear-gradient(180deg,rgba(223,245,255,.28),transparent 34%),
-    var(--bg);
+    radial-gradient(circle at 12% 2%,rgba(120,215,255,.24),transparent 26%),
+    radial-gradient(circle at 86% 7%,rgba(255,214,107,.16),transparent 20%),
+    linear-gradient(180deg,#edfaff 0,var(--bg) 34%,var(--bg) 100%);
 }
 [data-theme="light"] .app-header{
-  background:linear-gradient(to bottom,rgba(244,242,238,.98) 74%,rgba(244,242,238,.84) 88%,transparent);
+  background:linear-gradient(to bottom,rgba(239,249,253,.99) 72%,rgba(244,242,238,.92) 88%,transparent)!important;
+}
+[data-theme="light"] .bottom-nav{
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(246,249,252,.99))!important;
+}
+
+@media(max-width:390px){
+  .brand::before{width:37px;height:24px;top:-8px}
+  .brand::after{width:38px;top:10px}
+  .holiday-garland i{width:8px;height:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #splash::after,.splash-image,.splash-glow,.holiday-garland i,.holiday-splash-garland i,.brand-logo{
+    animation:none!important;
+  }
 }
 </style>
 
@@ -649,9 +888,15 @@ body::before{
 <div id="splash" aria-hidden="true">
   <img class="splash-image" src="/5-5/splash.png?v=15" alt="">
   <div class="splash-glow"></div>
+  <div class="holiday-splash-garland" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
 </div>
 
 <header class="app-header">
+  <div class="holiday-garland" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
   <div class="header-inner">
     <div class="brand">
       <img class="brand-logo" src="/5-5/icon-192.png?v=20" alt="Логотип клуба 5х5">
