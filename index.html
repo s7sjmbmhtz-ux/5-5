@@ -523,6 +523,127 @@ input[type="file"] {padding:9px}input[type="file"]::file-selector-button {margin
 @media(max-width:390px){.app-header{padding-left:11px;padding-right:11px}.brand-logo{width:46px;height:46px}.brand-subtitle{font-size:11px}.icon-button{min-width:43px;height:43px;padding:0 8px}.hero-card{min-height:310px;padding:20px}.hero-content{max-width:80%}.leaders-grid{gap:6px}.leader-card{padding-left:6px;padding-right:6px}.birthday-card{grid-template-columns:52px minmax(0,1fr)}.birthday-status{grid-column:2;text-align:left}.season-picker{grid-template-columns:1fr}.season-state{justify-self:start}.season-summary-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="holiday-2026">
+/* ===== НОВОГОДНИЙ ДИЗАЙН 2026. Удалить этот блок для полного отката. ===== */
+:root{
+  --winter-ice:#dff5ff;
+  --winter-blue:#8fd8ff;
+  --winter-deep:#17324b;
+  --winter-gold:#f4d58a;
+}
+body{
+  background:
+    radial-gradient(circle at 12% 4%,rgba(143,216,255,.12),transparent 22%),
+    radial-gradient(circle at 88% 2%,rgba(244,213,138,.08),transparent 20%),
+    linear-gradient(180deg,rgba(16,35,52,.35),transparent 34%),
+    var(--bg);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto 0;
+  height:118px;
+  pointer-events:none;
+  z-index:55;
+  opacity:.72;
+  background:
+    radial-gradient(circle at 7% 22%,rgba(255,255,255,.88) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 18% 58%,rgba(223,245,255,.82) 0 1.2px,transparent 1.8px),
+    radial-gradient(circle at 31% 30%,rgba(255,255,255,.72) 0 1.6px,transparent 2.2px),
+    radial-gradient(circle at 45% 68%,rgba(143,216,255,.72) 0 1.3px,transparent 1.9px),
+    radial-gradient(circle at 61% 28%,rgba(255,255,255,.84) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 73% 62%,rgba(223,245,255,.78) 0 1.2px,transparent 1.8px),
+    radial-gradient(circle at 88% 34%,rgba(255,255,255,.82) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 96% 74%,rgba(143,216,255,.66) 0 1.3px,transparent 1.9px);
+}
+.app-header{
+  background:
+    linear-gradient(to bottom,rgba(10,18,28,.98) 74%,rgba(10,18,28,.82) 88%,transparent);
+}
+.app-header::after{
+  content:"";
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:2px;
+  height:2px;
+  pointer-events:none;
+  opacity:.72;
+  background:linear-gradient(90deg,transparent,var(--winter-blue),var(--winter-gold),var(--winter-blue),transparent);
+  box-shadow:0 0 12px rgba(143,216,255,.35);
+}
+.brand-logo{
+  border-color:rgba(143,216,255,.72)!important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.08),
+    0 0 20px rgba(143,216,255,.20)!important;
+}
+.card,
+.hero-card,
+.news-card,
+.latest-award-card,
+.birthday-card,
+.player-card,
+.tournament-card,
+.training-card{
+  border-color:color-mix(in srgb,var(--border),var(--winter-blue) 18%);
+}
+.hero-card{
+  background:
+    radial-gradient(circle at 92% 10%,rgba(223,245,255,.10),transparent 26%),
+    linear-gradient(125deg,rgba(143,216,255,.07),rgba(255,255,255,.015) 46%,rgba(244,213,138,.035)),
+    var(--card);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,.035);
+}
+.card,
+.latest-award-card,
+.birthday-card{
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,.025);
+}
+.primary-button{
+  box-shadow:
+    0 12px 28px rgba(255,106,0,.20),
+    0 0 0 1px rgba(244,213,138,.12) inset;
+}
+.secondary-button,
+.ghost-button{
+  border-color:color-mix(in srgb,var(--border),var(--winter-blue) 22%);
+}
+.winner-pill,
+.metric-pill,
+.date-pill{
+  box-shadow:0 0 14px rgba(143,216,255,.08);
+}
+.bottom-nav{
+  border-top-color:color-mix(in srgb,var(--border),var(--winter-blue) 20%)!important;
+  box-shadow:0 -10px 30px rgba(9,18,30,.20);
+}
+@media (prefers-reduced-motion:no-preference){
+  .brand-logo{
+    animation:holidayGlow 4.8s ease-in-out infinite;
+  }
+}
+@keyframes holidayGlow{
+  0%,100%{filter:none}
+  50%{filter:drop-shadow(0 0 5px rgba(143,216,255,.22))}
+}
+[data-theme="light"] body{
+  background:
+    radial-gradient(circle at 12% 4%,rgba(143,216,255,.18),transparent 24%),
+    radial-gradient(circle at 88% 2%,rgba(244,213,138,.12),transparent 20%),
+    linear-gradient(180deg,rgba(223,245,255,.28),transparent 34%),
+    var(--bg);
+}
+[data-theme="light"] .app-header{
+  background:linear-gradient(to bottom,rgba(244,242,238,.98) 74%,rgba(244,242,238,.84) 88%,transparent);
+}
+</style>
+
 </head>
 <body data-build="v31">
 <div id="splash" aria-hidden="true">
